@@ -53,7 +53,7 @@ class OpsDashboardController extends Controller
     public function askAssistant(Request $request, SupportTriageAgent $agent, EmbeddingService $rag)
     {
         $data = $request->validate([
-            'mode'     => 'required|in:agent,policy',
+            //'mode'     => 'required|in:agent,policy',
             'question' => 'required|string|max:1000',
         ]);
 
@@ -62,7 +62,7 @@ class OpsDashboardController extends Controller
         return back()->with([
             'question' => $data['question'],
             'answer'   => $answer,
-            'mode'     => $data['mode'],
+            'mode'     => 'agent',
         ]);
     }
 }

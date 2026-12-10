@@ -24,9 +24,10 @@ class ProcessEmailInvoiceJob implements ShouldQueue
     {
         $cleanBody = Str::limit(preg_replace('/\s+/', ' ', trim($this->body)), 1500);
         $extracted = $extractor->extractFromEmail("Subject: {$this->subject}\n\n{$cleanBody}");
-
-        if (empty($extracted['invoice_number']) || $extracted['intent'] === 'other') {
-            return;
+        
+        $status = strtolower(trim($extracted['status'] ?? 'unpaid'));
+        if (! in_array($status, ['paid', 'unpaid', 'overdue'], true)) {
+            $status = 'unpaid';
         }
 
         Invoice::updateOrCreate(
@@ -34,7 +35,7 @@ class ProcessEmailInvoiceJob implements ShouldQueue
             [
                 'customer_name' => $extracted['customer_name'] ?: 'Unknown Customer',
                 'amount'        => (float) $extracted['amount'],
-                'status'        => $extracted['intent'] === 'payment_confirmation' ? 'paid' : 'unpaid',
+                'status'        => strtolower($extracted['status'] ?? 'unpaid'),
             ]
         );
     }

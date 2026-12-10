@@ -28,8 +28,8 @@ class InvoiceExtractorService
                     description: 'The total amount of the invoice.',
                 ),
                 new StringSchema(
-                    name: 'intent',
-                    description: 'The intent of the email, e.g., payment_confirmation, dispute, status_inquiry, other',
+                    name: 'status',
+                    description: 'Payment status of the invoice: "paid" if payment was received/completed, "overdue" if past due, otherwise "unpaid".',                    
                 ),     
             ],
             requiredFields: ['invoice_number', 'customer_name', 'amount', 'intent']            
